@@ -19,14 +19,14 @@ public class CartPageTests extends BaseTests {
         assertEquals(cart.updatedMessage(),"Cart updated.", "Updated cart message wrong or absent");
     }
     @Test
-    public void checkOutProcess(){
+    public void checkOutProcess() throws InterruptedException{
         var store = home.storePageLink();
         store.addProductWithName("Basic Blue");
         store.addProductWithName("Blue Denim");
 
         var cart = store.goToCart();
-        var checkoutPage = cart.clickProceed();
-        checkoutPage.fillForm(
+        var checkoutBillingPage = cart.clickProceed();
+        checkoutBillingPage.fillForm(
                 "John",
                 "Doe",
                 "Rwanda",
@@ -36,7 +36,7 @@ public class CartPageTests extends BaseTests {
                 "00000",
                 "john.doe@gmail.com"
                 );
-        checkoutPage.clickPlaceOrderButton();
-
+        checkoutBillingPage.clickPlaceOrderButton();
+        assertEquals(checkoutBillingPage.orderPlacedMessage(),"Thank you. Your order has been received.", "Order was not placed!");
     }
 }

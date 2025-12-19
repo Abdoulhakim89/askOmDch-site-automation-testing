@@ -21,8 +21,8 @@ public class BaseTests {
         home = new Homepage(driver);
     }
 
-//    @AfterClass
-//    public void quit(){
-//        driver.quit();
-//    }
+    @AfterClass
+    public void quit(){
+        driver.quit();
+    }
 }

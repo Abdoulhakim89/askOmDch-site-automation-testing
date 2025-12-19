@@ -26,7 +26,7 @@ public class StorePage {
     private By productPrices = By.cssSelector(".price > span,.price ins");
     private By filterButton = By.cssSelector(".price_slider_amount button[type='submit']");
     private By addToCartButton = By.cssSelector(".add_to_cart_button");
-    private By viewCartMessage = By.xpath(".//a[contains(@class,'added_to_cart')]");
+//    private By viewCartMessage = By.xpath(".//a[contains(@class,'added_to_cart')]");
     private By itemsInCart = By.cssSelector("div>span.count");
     private By cartIcon = By.cssSelector(".ast-site-header-cart-li> .cart-container");
 
